@@ -1,0 +1,21 @@
+{
+  "manifestVersion": 2,
+  "id": "ch.learningculture.githubrunner",
+  "title": "GitHub Actions Runner",
+  "author": "GitHub (packaged by LearningCulture)",
+  "description": "Self-hosted Runner für GitHub Actions: Workflows der Organisation LearningCulture laufen auf diesem Cloudron statt auf den Runnern von GitHub. Die App verbindet sich nur ausgehend mit GitHub; die Seite der App zeigt den Status des Runners.",
+  "tagline": "GitHub-Actions-Jobs auf eigener Infrastruktur",
+  "version": "0.1.0",
+  "upstreamVersion": "2.338.2",
+  "website": "https://docs.github.com/en/actions/hosting-your-own-runners",
+  "healthCheckPath": "/healthz",
+  "httpPort": 8000,
+  "memoryLimit": 4294967296,
+  "addons": {
+    "localstorage": {},
+    "proxyAuth": {}
+  },
+  "tags": ["developer", "ci", "github"],
+  "minBoxVersion": "8.0.0",
+  "postInstallMessage": "Der Runner wartet jetzt auf ein Registrierungs-Token.\n\n1. In GitHub unter Organisation → Settings → Actions → Runners → New runner das Token kopieren (gilt eine Stunde).\n2. Im Cloudron-Terminal dieser App ausführen: `(umask 077 && cat > /app/data/registration-token)`, Token einfügen, Enter, dann Ctrl-D.\n\nDer Runner registriert sich danach von selbst. Im Workflow: `runs-on: [self-hosted, cloudron]`."
+}

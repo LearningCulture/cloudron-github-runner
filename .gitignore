@@ -1,0 +1,4 @@
+.DS_Store
+.env
+registration-token
+__pycache__/
